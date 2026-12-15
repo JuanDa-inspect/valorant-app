@@ -1,5 +1,6 @@
+import { uniqueBy } from '../../shared/helpers/uniqueBy';
 import { Ability as AbilityApi, ResponseAgent } from '../models/api/response-agents.response';
-import { Ability, Agent } from '../models/domain/agent.model';
+import { Ability, Agent, Role } from '../models/domain/agent.model';
 
 export class AgentMapper {
   static toAgentsFromApi(dto?: ResponseAgent[]): Agent[] {

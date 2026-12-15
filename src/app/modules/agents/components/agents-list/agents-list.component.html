@@ -1,5 +1,14 @@
-<section>
-  @for (item of agentsStore.agents(); track item.id) {
-    <agent-card-component [name]="item.name" />
+<section
+  class="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-4 px-4 md:grid-cols-3 lg:grid-cols-4"
+>
+  @for (item of agentsStore.agentsFiltered(); track item.id) {
+    <agent-card-component
+      class="block w-full"
+      [id]="item.id"
+      [avatar]="item.avatar"
+      [name]="item.name"
+    />
+  } @empty {
+    <p class="col-span-full text-center text-white/60">No se encontró ningún agente.</p>
   }
 </section>

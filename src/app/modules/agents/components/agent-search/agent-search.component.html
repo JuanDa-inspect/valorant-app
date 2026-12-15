@@ -1,0 +1,36 @@
+<div class="flex w-fit max-w-full flex-col gap-3 px-2 mb-8 mx-auto">
+  <!-- Buscador (mide lo mismo que la fila de botones) -->
+  <div class="-skew-x-12 border border-white/20 bg-white/5 focus-within:border-red-500">
+    <input
+      type="search"
+      placeholder="Buscar agente..."
+      class="block w-full skew-x-12 bg-transparent px-5 py-2.5 text-white outline-none placeholder:text-white/50"
+      [value]="query()"
+      (input)="onSearch($event)"
+    />
+  </div>
+
+  <!-- Filtros por rol -->
+  <div class="flex flex-wrap gap-2.5">
+    @for (role of agentsStore.roles(); track role.id) {
+      <button
+        type="button"
+        class="-skew-x-12 border px-6 py-2 text-sm font-bold uppercase tracking-wide transition-colors"
+        [class]="
+          roleId() === role.id
+            ? 'border-red-500 bg-red-500/20 text-white'
+            : 'border-white/20 text-white/70 hover:border-white/50'
+        "
+        [attr.aria-pressed]="roleId() === role.id"
+        (click)="toggleRole(role.id)"
+      >
+        <span class="flex skew-x-12 items-center gap-2">
+          @if (role.icon.length > 0) {
+            <img [src]="role.icon" alt="" class="h-5 w-5" />
+          }
+          {{ role.name }}
+        </span>
+      </button>
+    }
+  </div>
+</div>

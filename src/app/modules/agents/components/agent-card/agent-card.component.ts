@@ -5,5 +5,7 @@ import { Component, input } from '@angular/core';
   templateUrl: './agent-card.component.html',
 })
 export class AgentCardComponent {
-  name = input.required<string>(); // obligatoria
+  id = input.required<string>();
+  name = input.required<string>();
+  avatar = input.required<string>();
 }

@@ -10,7 +10,7 @@ export const withAgentsActions = withMethods((store, agentsService = inject(Agen
     });
   },
 
-  _setState(state: Partial<AgentsState>): void {
+  setState(state: Partial<AgentsState>): void {
     patchState(store, {
       ...state,
     });
@@ -29,7 +29,7 @@ export const withAgentsActions = withMethods((store, agentsService = inject(Agen
       return;
     }
 
-    this._setState({ agents: response.data! });
+    this.setState({ agents: response.data! });
 
     return;
   },
