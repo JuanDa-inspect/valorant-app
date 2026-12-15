@@ -1,0 +1,5 @@
+<section>
+  @for (item of agentsStore.agents(); track item.id) {
+    <agent-card-component [name]="item.name" />
+  }
+</section>

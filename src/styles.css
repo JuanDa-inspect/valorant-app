@@ -1,0 +1,9 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "tailwindcss";
+
+@theme {
+  --color-valorant-red: #ff4655;
+  --color-valorant-white: #ece8e1;
+  --font-display: "Barlow Condensed", "Oswald", sans-serif;
+}
