@@ -9,7 +9,7 @@ export const withAgentsComputed = withComputed(({ agents, search, filter }) => (
 
     if (filter().trim().length > 0) {
       newAgents = newAgents.filter(
-        (agent: Agent) => agent.role.id.toLowerCase() === filter().toLowerCase(),
+        (agent: Agent) => agent.role.name.toLowerCase() === filter().toLowerCase(),
       );
     }
 

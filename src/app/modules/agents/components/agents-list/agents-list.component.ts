@@ -9,8 +9,4 @@ import { AgentCardComponent } from '../agent-card/agent-card.component';
 })
 export class AgentsListComponent {
   protected agentsStore = inject(AgentsStore);
-
-  async ngOnInit() {
-    await this.agentsStore.loadAgents();
-  }
 }

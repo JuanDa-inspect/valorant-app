@@ -10,15 +10,19 @@ import { AgentsStore } from '../../store/agents.store';
 export class AgentSearchComponent {
   protected agentsStore = inject(AgentsStore);
 
-  query = model(this.agentsStore.search());
-  roleId = model<string>(this.agentsStore.filter());
+  query = model<string>('');
+  role = model<string>('');
 
   constructor(private route: ActivatedRoute) {
     this.route.queryParamMap.subscribe((params) => {
       const name = params.get('nombre') ?? '';
+      const role = params.get('rol') ?? '';
 
       this.query.update(() => name);
       this.agentsStore.setState({ search: name });
+
+      this.role.update(() => role);
+      this.agentsStore.setState({ filter: role });
     });
   }
 
@@ -29,8 +33,8 @@ export class AgentSearchComponent {
     });
   }
 
-  protected toggleRole(id: string) {
-    this.roleId.update((current) => (current === id ? '' : id));
-    this.agentsStore.setState({ filter: this.roleId() ?? '' });
+  protected toggleRole(name: string) {
+    this.role.update((current) => (current === name ? '' : name));
+    this.agentsStore.setState({ filter: name });
   }
 }
