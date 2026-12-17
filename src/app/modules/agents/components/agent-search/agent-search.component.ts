@@ -35,6 +35,6 @@ export class AgentSearchComponent {
 
   protected toggleRole(name: string) {
     this.role.update((current) => (current === name ? '' : name));
-    this.agentsStore.setState({ filter: name });
+    this.agentsStore.setState({ filter: this.role() === name ? name : '' });
   }
 }

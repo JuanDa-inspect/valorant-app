@@ -1,0 +1,60 @@
+<article class="w-full h-full p-4">
+  <!-- Header - Nombre/Role -->
+
+  <h3 class="text-4xl">Agente</h3>
+  <h1 class="text-8xl">{{ name() }}</h1>
+  <div class="flex">
+    <img class="w-10 h-10 mr-2" [src]="abilities()[0]?.icon ?? ''" [alt]="abilities()[0].name" />
+    <h2 class="text-4xl">
+      {{ role().name }}
+    </h2>
+  </div>
+
+  <!-- Separador del header -->
+
+  <hr
+    class="my-5 h-[1px] bg-linear-to-r from-valorant-red from-70% to-transparent w-2/5 border-none"
+  />
+
+  <!-- Contenido - Descripcion -->
+
+  <p class="text-2xl text-valorant-white/90">
+    {{ description() }}
+  </p>
+
+  <!-- Separador del contenido -->
+
+  <hr
+    class="my-5 h-[1px] bg-linear-to-r from-valorant-red from-70% to-transparent w-3/5 border-none"
+  />
+
+  <!-- Habilidades -->
+
+  <p class="text-4xl">Habilidades</p>
+  <article class="w-full flex justify-around h-auto pt-8">
+    @for (ability of abilities(); track ability.name) {
+      <div class="flex flex-col items-center">
+        <img class="w-20 h-20 mb-4" [src]="ability.icon" [alt]="ability.name" />
+        <p class="text-2xl">{{ ability.name }}</p>
+      </div>
+    }
+  </article>
+
+  <!-- Separador de las habilidades -->
+  <hr
+    class="my-5 h-[1px] bg-linear-to-r from-valorant-red from-70% to-transparent w-4/5 border-none"
+  />
+
+  <!-- Footer - Rol/nombreRol/descripcionRol -->
+
+  <p class="text-4xl">Rol</p>
+  <article class="w-full flex justify-between h-auto pt-8">
+    <div class="flex justify-center items-center w-2/5 border-r-4 border-valorant-red">
+      <img class="w-16 h-16" [src]="role().icon" [alt]="role().name" />
+      <p class="text-4xl ml-5">{{ role().name }}</p>
+    </div>
+    <p class="text-lg text-valorant-white/90 w-3/5 pl-8">
+      {{ role().description }}
+    </p>
+  </article>
+</article>

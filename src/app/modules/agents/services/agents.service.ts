@@ -12,10 +12,11 @@ import { ResponseApi } from '../../../core/models/response-api.model';
 })
 export class AgentsService {
   private readonly http = inject(ApiService);
-  private readonly params = { isPlayableCharacter: 'true' };
 
   async getAgents(): Promise<ResponseApi<Agent[] | null>> {
-    const response = await firstValueFrom(this.http.get<ResponseAgent[]>('agents', this.params));
+    const response = await firstValueFrom(
+      this.http.get<ResponseAgent[]>('agents', { isPlayableCharacter: 'true' }),
+    );
 
     if (response.status != 200) {
       return {
@@ -34,9 +35,7 @@ export class AgentsService {
   }
 
   async getAgentById(id: string): Promise<ResponseApi<Agent | null>> {
-    const response = await firstValueFrom(
-      this.http.get<ResponseAgent>(`agents/${id}`, this.params),
-    );
+    const response = await firstValueFrom(this.http.get<ResponseAgent>(`agents/${id}`));
 
     if (response.status != 200) {
       return {

@@ -1,6 +1,8 @@
-<div class="flex w-fit max-w-full flex-col gap-3 px-2 mb-8 mx-auto">
+<div class="w-full flex flex-col gap-3 px-2 mb-8">
   <!-- Buscador (mide lo mismo que la fila de botones) -->
-  <div class="-skew-x-12 border border-white/20 bg-white/5 focus-within:border-red-500">
+  <div
+    class="w-2/3 mx-auto -skew-x-12 border border-white/20 bg-white/5 focus-within:border-red-500"
+  >
     <input
       type="search"
       placeholder="Buscar agente..."
@@ -11,7 +13,7 @@
   </div>
 
   <!-- Filtros por rol -->
-  <div class="flex flex-wrap gap-2.5">
+  <div class="flex justify-center gap-2.5">
     @for (roleItem of agentsStore.roles(); track roleItem.id) {
       <button
         type="button"

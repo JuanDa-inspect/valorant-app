@@ -4,6 +4,7 @@ export interface Agent {
   description: string;
   avatar: string;
   image: string;
+  background: string;
   role: Role;
   abilities: Ability[];
 }

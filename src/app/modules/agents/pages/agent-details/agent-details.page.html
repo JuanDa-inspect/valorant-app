@@ -1,0 +1,24 @@
+<section class="w-full h-full p-6 flex justify-center">
+  <div class="w-[70dvw] h-[85dvh] flex justify-between">
+    <agent-information-component
+      [name]="agentsStore.agent()?.name ?? ''"
+      [description]="agentsStore.agent()?.description ?? ''"
+      [abilities]="agentsStore.abilitiesForAgent()"
+      [role]="
+        agentsStore.agent()?.role ?? {
+          id: '',
+          name: '',
+          description: '',
+          icon: '',
+        }
+      "
+    />
+
+    <agent-image-component
+      [background]="agentsStore.agent()?.background ?? ''"
+      [image]="agentsStore.agent()?.image ?? ''"
+      [name]="agentsStore.agent()?.name ?? ''"
+      [role]="agentsStore.agent()?.role.name ?? ''"
+    />
+  </div>
+</section>

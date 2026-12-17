@@ -33,4 +33,22 @@ export const withAgentsActions = withMethods((store, agentsService = inject(Agen
 
     return;
   },
+
+  async loadAgent(id: string): Promise<void> {
+    this._setLoading(true);
+
+    const response = await agentsService.getAgentById(id);
+
+    this._setLoading(false);
+
+    if (response.status != 200) {
+      // Abrir modal de error
+
+      return;
+    }
+
+    this.setState({ agent: response.data! });
+
+    return;
+  },
 }));

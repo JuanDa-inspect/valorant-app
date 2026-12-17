@@ -1,16 +1,16 @@
-import { uniqueBy } from '../../shared/helpers/uniqueBy';
 import { Ability as AbilityApi, ResponseAgent } from '../models/api/response-agents.response';
-import { Ability, Agent, Role } from '../models/domain/agent.model';
+import { Ability, Agent } from '../models/domain/agent.model';
 
 export class AgentMapper {
   static toAgentsFromApi(dto?: ResponseAgent[]): Agent[] {
     return (
       dto?.map((agent) => ({
-        id: agent.uuid || '',
+        id: agent?.uuid || '',
         name: agent?.displayName || '',
         description: agent?.description || '',
         avatar: agent?.displayIcon || '',
         image: agent?.fullPortrait || '',
+        background: agent?.background || '',
         role: {
           id: agent?.role?.uuid || '',
           name: agent?.role?.displayName || '',
@@ -20,6 +20,24 @@ export class AgentMapper {
         abilities: mapAbilitiesFromApi(agent.abilities),
       })) ?? []
     );
+  }
+
+  static toAgentFromApi(dto?: ResponseAgent): Agent {
+    return {
+      id: dto?.uuid || '',
+      name: dto?.displayName || '',
+      description: dto?.description || '',
+      avatar: dto?.displayIcon || '',
+      image: dto?.fullPortrait || '',
+      background: dto?.background || '',
+      role: {
+        id: dto?.role?.uuid || '',
+        name: dto?.role?.displayName || '',
+        description: dto?.role?.description || '',
+        icon: dto?.role?.displayIcon || '',
+      },
+      abilities: mapAbilitiesFromApi(dto?.abilities),
+    };
   }
 }
 

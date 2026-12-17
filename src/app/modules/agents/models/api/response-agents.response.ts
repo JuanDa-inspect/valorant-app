@@ -4,6 +4,7 @@ export interface ResponseAgent {
   description?: string;
   displayIcon?: string;
   fullPortrait?: string;
+  background?: string;
   role?: Role;
   abilities?: Ability[];
 }

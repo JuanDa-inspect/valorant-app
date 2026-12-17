@@ -1,9 +1,9 @@
 import { computed } from '@angular/core';
 import { withComputed } from '@ngrx/signals';
-import { Agent, Role } from '../models/domain/agent.model';
+import { Ability, Agent, Role } from '../models/domain/agent.model';
 import { uniqueBy } from '../../shared/helpers/uniqueBy';
 
-export const withAgentsComputed = withComputed(({ agents, search, filter }) => ({
+export const withAgentsComputed = withComputed(({ agents, search, filter, agent }) => ({
   agentsFiltered: computed<Agent[]>(() => {
     let newAgents: Agent[] = agents();
 
@@ -31,5 +31,17 @@ export const withAgentsComputed = withComputed(({ agents, search, filter }) => (
     }));
 
     return uniqueBy(roles, (rol) => rol.id);
+  }),
+
+  abilitiesForAgent: computed<Ability[]>(() => {
+    const abilities = agent()?.abilities ?? [];
+
+    if (abilities.length === 4) {
+      return agent().abilities;
+    }
+
+    abilities.pop();
+
+    return abilities;
   }),
 }));
