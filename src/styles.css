@@ -15,30 +15,29 @@
   }
 }
 
-::view-transition-old(root) {
-  animation: page-out 450ms cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-::view-transition-new(root) {
-  animation: page-in 450ms cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-@keyframes page-out {
-  from {
-    transform: translateX(0);
-    opacity: 1;
+:active-view-transition-type(agents) {
+  &::view-transition-old(root) {
+    animation: forward-out 450ms ease both;
   }
+
+  &::view-transition-new(root) {
+    animation: forward-in 450ms ease both;
+  }
+}
+
+@keyframes forward-out {
   to {
     transform: translateX(-100%);
     opacity: 0.9;
   }
 }
 
-@keyframes page-in {
+@keyframes forward-in {
   from {
     transform: translateX(100%);
     opacity: 0.9;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
